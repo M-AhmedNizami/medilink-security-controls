@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediLink Security Portal</title>
+  <style>
+    :root {
+      --navy: #10243e;
+      --blue: #1d68a7;
+      --pale: #eef5fb;
+      --line: #d8e3ec;
+      --text: #18324a;
+      --green: #247a56;
+      --red: #b43a3a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f7fa;
+      color: var(--text);
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner,
+    main {
+      max-width: 1180px;
+      margin: auto;
+      padding: 18px 24px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--blue);
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 22px;
+    }
+
+    .subtitle {
+      margin: 3px 0 0;
+      color: #668096;
+      font-size: 13px;
+    }
+
+    .status {
+      border: 1px solid #badbc9;
+      background: #eff8f3;
+      color: var(--green);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(27, 72, 111, .06);
+      overflow: hidden;
+    }
+
+    .card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .card-head {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid #edf2f6;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .card-head p {
+      margin: 5px 0 0;
+      color: #71869a;
+      font-size: 13px;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input,
+    select {
+      width: 100%;
+      height: 42px;
+      border: 1px solid #bdccda;
+      border-radius: 7px;
+      padding: 0 11px;
+      background: white;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 3px solid #d7e9f7;
+      border-color: var(--blue);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .form-row>div {
+      flex: 1;
+    }
+
+    button {
+      min-height: 42px;
+      border: 0;
+      border-radius: 7px;
+      padding: 0 14px;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #15598e;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    .secondary {
+      background: #edf3f8;
+      color: var(--navy);
+      border: 1px solid #cfdae5;
+    }
+
+    .secondary:hover {
+      background: #e1ebf3;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 14px;
+    }
+
+    .sample {
+      min-height: 32px;
+      border: 1px solid #d3dfeb;
+      background: #f7fafc;
+      color: #4e6880;
+      font-size: 12px;
+    }
+
+    .output {
+      min-height: 86px;
+      margin: 14px 0 0;
+      padding: 12px;
+      border: 1px solid #dce6ef;
+      border-radius: 8px;
+      background: #f8fafc;
+      white-space: pre-wrap;
+      overflow: auto;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .output:empty::before {
+      content: "Results will appear here.";
+      color: #98a8b6;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .meter {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .metric {
+      padding: 12px;
+      border: 1px solid #dce6ef;
+      border-radius: 8px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 20px;
+    }
+
+    .metric span {
+      color: #71869a;
+      font-size: 12px;
+    }
+
+    .danger {
+      color: var(--red);
+    }
+
+    .success {
+      color: var(--green);
+    }
+
+    @media (max-width:760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-wide {
+        grid-column: auto;
+      }
+
+      .header-inner {
+        align-items: flex-start;
+      }
+
+      .form-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .status {
+        margin-top: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">+</div>
+        <div>
+          <h1>MediLink Security Lab</h1>
+          <p class="subtitle">Local demonstration portal</p>
+        </div>
+      </div>
+      <div class="status" id="serverStatus">● Portal available</div>
+    </div>
+  </header>
+  <main>
+    <div class="grid">
+      <section class="card card-wide">
+        <div class="card-head">
+          <h2>Patient search: SQL injection test</h2>
+          <p>Compare an unsafe query with three defensive approaches.</p>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div><label for="sqliInput">Patient name or test input</label><input id="sqliInput" type="text" value="Ali"
+                placeholder="Enter a patient name"></div>
+            <div><label for="sqliMode">Protection method</label><select id="sqliMode">
+                <option value="vuln">Unprotected SQL</option>
+                <option value="valid">Input validation</option>
+                <option value="safe">Prepared statement</option>
+                <option value="least">Least-privilege account</option>
+              </select></div>
+            <button id="searchButton" onclick="runSqli()">Run search</button>
+          </div>
+          <div class="samples">
+            <button class="sample" onclick="setSqli('Ali')">Safe input: Ali</button>
+            <button class="sample" onclick="setSqli(&quot;' OR '1'='1&quot;)">SQL bypass</button>
+            <button class="sample"
+              onclick="setSqli(&quot;' UNION SELECT id, username, password_hash FROM staff#&quot;)">UNION
+              attempt</button>
+          </div>
+          <pre class="output" id="sqliOut"></pre>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Traffic test</h2>
+          <p>Observe how the rate limiter responds to repeated requests.</p>
+        </div>
+        <div class="card-body">
+          <div class="button-row">
+            <button onclick="runFlood(15)">Send 15 requests</button>
+            <button class="secondary" onclick="runFlood(50)">Send 50 requests</button>
+          </div>
+          <div class="meter">
+            <div class="metric"><strong class="success" id="allowedCount">—</strong><span>Requests allowed</span></div>
+            <div class="metric"><strong class="danger" id="blockedCount">—</strong><span>Requests blocked</span></div>
+          </div>
+          <pre class="output" id="floodOut"></pre>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Backup integrity drill</h2>
+          <p>Create a baseline, simulate damage, verify, and restore.</p>
+        </div>
+        <div class="card-body">
+          <div class="button-row">
+            <button onclick="runIntegrity('baseline')">1. Create baseline</button>
+            <button class="secondary" onclick="runIntegrity('attack')">2. Simulate attack</button>
+            <button class="secondary" onclick="runIntegrity('verify')">3. Verify</button>
+            <button onclick="runIntegrity('restore')">4. Restore</button>
+          </div>
+          <pre class="output" id="intOut"></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const setText = (id, text) => document.getElementById(id).textContent = text;
+    const setBusy = (button, busy) => { if (button) button.disabled = busy; };
+
+    async function api(path) {
+      try {
+        const response = await fetch(path);
+        const text = await response.text();
+        if (!response.ok) throw new Error(text);
+        return text;
+      } catch (error) {
+        document.getElementById('serverStatus').textContent = '● Portal unavailable';
+        document.getElementById('serverStatus').style.cssText = 'border-color:#e7bbbb;background:#fff2f2;color:#b43a3a';
+        throw error;
+      }
+    }
+
+    function setSqli(value) {
+      document.getElementById('sqliInput').value = value;
+      runSqli();
+    }
+
+    async function runSqli() {
+      const button = document.getElementById('searchButton');
+      setBusy(button, true);
+      setText('sqliOut', 'Running query...');
+      try {
+        const name = encodeURIComponent(document.getElementById('sqliInput').value);
+        const mode = document.getElementById('sqliMode').value;
+        setText('sqliOut', await api(`/api/sqli?mode=${mode}&name=${name}`));
+      } catch (error) { setText('sqliOut', error.message); }
+      setBusy(button, false);
+    }
+
+    async function runFlood(count) {
+      setText('floodOut', 'Sending requests...');
+      let allowed = 0, blocked = 0;
+      const details = [];
+      for (let i = 1; i <= count; i++) {
+        try {
+          const response = await fetch(`/search?name=Test${i}`);
+          if (response.status === 200) allowed++; else blocked++;
+          details.push(`#${i}: HTTP ${response.status}`);
+        } catch (error) {
+          blocked++;
+          details.push(`#${i}: connection error`);
+        }
+      }
+      setText('allowedCount', allowed);
+      setText('blockedCount', blocked);
+      setText('floodOut', `${allowed} allowed · ${blocked} blocked\n` + details.join('\n'));
+    }
+
+    async function runIntegrity(mode) {
+      setText('intOut', 'Processing...');
+      try { setText('intOut', await api(`/api/integrity?mode=${encodeURIComponent(mode)}`)); }
+      catch (error) { setText('intOut', error.message); }
+    }
+  </script>
+</body>
+
+</html>
